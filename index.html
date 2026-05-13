@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TLTS – Hệ Thống Thanh Lý Tài Sản | Viettel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E30613;
+    --red-dark: #B30000;
+    --red-light: #FF2D2D;
+    --black: #0A0A0A;
+    --dark: #1A1A1A;
+    --gray1: #4A4A4A;
+    --gray2: #7F7F7F;
+    --gray3: #CCCCCC;
+    --gray4: #F5F5F5;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Roboto', Arial, Helvetica Neue, sans-serif; background: var(--white); color: var(--gray1); overflow-x: hidden; }
+
+  /* TYPOGRAPHY */
+  .fs-magistral { font-family: 'Roboto', Arial, sans-serif; }
+  .pf-beausans { font-family: 'Roboto', Arial, sans-serif; }
+
+  /* GRID */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===================== NAV ===================== */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--black); height: 64px;
+    display: flex; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+  }
+  #navbar .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 24px;
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+  .nav-logo {
+    background: var(--red); color: var(--white); font-weight: 700; font-size: 14px;
+    padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; min-width: 80px; text-align: center;
+  }
+  .nav-divider { color: var(--gray2); font-size: 14px; }
+  .nav-system { color: var(--gray3); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .nav-menu { display: flex; gap: 32px; list-style: none; }
+  .nav-menu a { color: var(--white); text-decoration: none; font-size: 14px; font-weight: 400; transition: color 0.2s; }
+  .nav-menu a:hover { color: var(--red); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-hotline { color: var(--gray3); font-size: 13px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn-primary {
+    background: var(--red); color: var(--white); border: none; cursor: pointer;
+    padding: 10px 20px; border-radius: 6px; font-size: 14px; font-weight: 600;
+    text-decoration: none; display: inline-block; white-space: nowrap;
+    transition: background 0.2s, transform 0.2s ease-out;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: scale(1.02); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; background: var(--black); z-index: 999;
+    flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--white); text-decoration: none; font-size: 24px; font-weight: 600; transition: color 0.2s; }
+  .mobile-menu a:hover { color: var(--red); }
+  .mobile-close { position: absolute; top: 20px; right: 24px; background: none; border: none; cursor: pointer; color: var(--white); font-size: 28px; }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    background: linear-gradient(135deg, var(--black) 0%, #141414 50%, #1a0505 100%);
+    min-height: 100vh; display: flex; align-items: center; padding-top: 64px; position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(227,6,19,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 80px 24px; max-width: 1280px; margin: 0 auto; width: 100%; }
+  .eyebrow-badge {
+    display: inline-flex; align-items: center;
+    background: rgba(227,6,19,0.12); border: 1px solid var(--red);
+    border-radius: 4px; padding: 4px 12px; margin-bottom: 24px;
+    color: var(--red); font-size: 11px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .hero-h1 {
+    font-size: clamp(32px, 5vw, 62px); font-weight: 800; color: var(--white);
+    line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.5px;
+  }
+  .hero-h1 .accent { color: var(--red); }
+  .hero-sub {
+    font-size: 18px; color: var(--gray3); line-height: 1.7; max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .btn-primary-lg {
+    background: var(--red); color: var(--white); padding: 16px 32px; border-radius: 6px;
+    font-size: 16px; font-weight: 700; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.2s ease-out; border: none; cursor: pointer;
+  }
+  .btn-primary-lg:hover { background: var(--red-dark); transform: scale(1.02); }
+  .btn-secondary-lg {
+    background: transparent; color: var(--white); padding: 16px 32px; border-radius: 6px;
+    font-size: 16px; font-weight: 600; text-decoration: none; display: inline-block;
+    border: 2px solid var(--gray3); transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary-lg:hover { border-color: var(--red); color: var(--red); }
+  .trust-badges { display: flex; gap: 24px; flex-wrap: wrap; }
+  .trust-badge { color: var(--gray2); font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .trust-badge .check { color: var(--red); font-size: 14px; font-weight: 700; }
+
+  /* BROWSER MOCKUP */
+  .browser-mockup {
+    background: var(--dark); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    animation: floatMock 4s ease-in-out infinite;
+  }
+  @keyframes floatMock { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .browser-bar {
+    background: #2a2a2a; padding: 10px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; } .dot.y { background: #FFBD2E; } .dot.g { background: #28CA41; }
+  .browser-url {
+    flex: 1; background: #1a1a1a; border-radius: 4px;
+    padding: 4px 12px; font-size: 12px; color: var(--gray2); font-family: monospace;
+  }
+  .browser-content {
+    background: linear-gradient(135deg, #1a1a1a 0%, #242424 100%);
+    padding: 24px; min-height: 340px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .mock-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .mock-title { color: var(--white); font-weight: 700; font-size: 15px; }
+  .mock-badge { background: rgba(227,6,19,0.15); color: var(--red); padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .mock-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .mock-stat { background: rgba(255,255,255,0.04); border-radius: 8px; padding: 12px; border: 1px solid rgba(255,255,255,0.06); }
+  .mock-stat-val { font-size: 22px; font-weight: 700; color: var(--red); }
+  .mock-stat-lbl { font-size: 11px; color: var(--gray2); margin-top: 2px; }
+  .mock-list { display: flex; flex-direction: column; gap: 8px; }
+  .mock-item {
+    background: rgba(255,255,255,0.04); border-radius: 6px; padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .mock-item-left { display: flex; flex-direction: column; gap: 2px; }
+  .mock-item-name { color: var(--gray3); font-size: 13px; font-weight: 500; }
+  .mock-item-meta { color: var(--gray2); font-size: 11px; }
+  .status-pill { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .status-green { background: rgba(40,202,65,0.12); color: #28CA41; }
+  .status-yellow { background: rgba(255,189,46,0.12); color: #FFBD2E; }
+  .status-blue { background: rgba(55,138,221,0.12); color: #378ADD; }
+  .scroll-arrow { text-align: center; margin-top: 32px; }
+  .scroll-arrow span { display: inline-block; color: var(--red); font-size: 28px; animation: bounce 2s infinite; cursor: pointer; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+  /* ===================== SOCIAL PROOF ===================== */
+  #social-proof { background: var(--dark); padding: 56px 0; }
+  .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .proof-item { text-align: center; padding: 24px 32px; position: relative; }
+  .proof-item:not(:last-child)::after {
+    content: ''; position: absolute; right: 0; top: 20%; bottom: 20%;
+    width: 1px; background: var(--gray1);
+  }
+  .proof-num { font-size: clamp(32px, 4vw, 48px); font-weight: 800; color: var(--red); line-height: 1; }
+  .proof-label { font-size: 13px; color: var(--gray2); margin-top: 6px; }
+
+  /* ===================== BENEFITS ===================== */
+  #tinh-nang { background: var(--gray4); padding: 96px 0; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--black); margin-bottom: 16px; }
+  .section-accent { width: 48px; height: 4px; background: var(--red); margin: 0 auto; border-radius: 2px; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 64px; }
+  .benefit-card {
+    background: var(--white); border-radius: 8px; padding: 32px 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease-out, box-shadow 0.2s;
+    opacity: 0; transform: translateY(20px);
+  }
+  .benefit-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.4s, transform 0.4s; }
+  .benefit-card:hover { transform: scale(1.02) translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+  .card-icon { font-size: 36px; margin-bottom: 16px; }
+  .card-title { font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+  .card-desc { font-size: 14px; color: var(--gray1); line-height: 1.7; }
+
+  /* BEFORE/AFTER */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .compare-col { border-radius: 8px; padding: 32px; }
+  .compare-col.before { background: var(--white); border: 1px solid var(--gray3); }
+  .compare-col.after { background: var(--black); }
+  .compare-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .compare-col.before .compare-title { color: var(--gray1); }
+  .compare-col.after .compare-title { color: var(--white); }
+  .compare-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 14px; line-height: 1.6; }
+  .compare-col.before .compare-item { color: var(--gray1); }
+  .compare-col.after .compare-item { color: var(--gray3); }
+  .icon-x { color: var(--red); font-weight: 700; flex-shrink: 0; }
+  .icon-check { color: #28CA41; font-weight: 700; flex-shrink: 0; }
+
+  /* ===================== PRODUCT SECTION ===================== */
+  #gioi-thieu { background: var(--white); padding: 96px 0; }
+  .alt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 80px; }
+  .alt-row.reverse { direction: rtl; }
+  .alt-row.reverse > * { direction: ltr; }
+  .alt-text {}
+  .alt-label { color: var(--red); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+  .alt-h3 { font-size: 28px; font-weight: 700; color: var(--black); margin-bottom: 16px; }
+  .alt-desc { font-size: 15px; color: var(--gray1); line-height: 1.7; margin-bottom: 24px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .feature-list li { font-size: 14px; color: var(--gray1); display: flex; align-items: center; gap: 8px; }
+  .feature-list .fcheck { color: var(--red); font-weight: 700; }
+  .alt-image .browser-mockup { width: 100%; }
+
+  /* TABS */
+  .tabs-section { margin-top: 0; }
+  .tab-nav { display: flex; gap: 0; border-bottom: 2px solid var(--gray3); margin-bottom: 32px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 14px 24px; font-size: 14px; font-weight: 600; cursor: pointer;
+    background: none; border: none; color: var(--gray1); border-bottom: 2px solid transparent;
+    margin-bottom: -2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab-btn:hover { color: var(--red); }
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .tab-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray1); padding: 8px 0; }
+  .tab-item .fcheck { color: var(--red); font-weight: 700; }
+
+  /* VIDEO */
+  .video-placeholder {
+    background: var(--dark); border-radius: 12px; min-height: 320px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; margin-top: 64px; border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer; transition: background 0.2s;
+  }
+  .video-placeholder:hover { background: #222; }
+  .play-btn { width: 72px; height: 72px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; }
+  .play-btn::after { content: ''; border-left: 24px solid white; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 4px; }
+  .video-caption { color: var(--gray2); font-size: 14px; }
+
+  /* ===================== PROCESS ===================== */
+  #quy-trinh { background: var(--black); padding: 96px 0; }
+  #quy-trinh .section-title { color: var(--white); }
+  .process-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .process-step {
+    display: grid; grid-template-columns: 120px 1fr; gap: 32px; align-items: start;
+    padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.06); position: relative;
+    opacity: 0; transform: translateX(-20px);
+  }
+  .process-step.visible { opacity: 1; transform: translateX(0); transition: opacity 0.5s, transform 0.5s; }
+  .step-num {
+    font-size: 72px; font-weight: 800; color: var(--red);
+    opacity: 0.2; line-height: 1; text-align: center;
+    position: relative;
+  }
+  .step-num-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 800; color: var(--red); opacity: 1;
+  }
+  .step-content { padding-top: 8px; }
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step-title { font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 12px; }
+  .step-desc { font-size: 15px; color: var(--gray3); line-height: 1.7; max-width: 560px; }
+  .process-cta { text-align: center; margin-top: 64px; }
+  .btn-primary-xl {
+    background: var(--red); color: var(--white); padding: 18px 40px;
+    border-radius: 6px; font-size: 17px; font-weight: 700; text-decoration: none;
+    display: inline-block; transition: background 0.2s, transform 0.2s ease-out; border: none; cursor: pointer;
+  }
+  .btn-primary-xl:hover { background: var(--red-dark); transform: scale(1.02); }
+
+  /* ===================== ROLES ===================== */
+  #roles { background: var(--white); padding: 96px 0; }
+  .roles-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; font-size: 14px; }
+  .roles-table th { background: var(--red); color: var(--white); padding: 14px 20px; text-align: left; font-weight: 600; }
+  .roles-table td { padding: 14px 20px; border-bottom: 1px solid var(--gray3); vertical-align: top; }
+  .roles-table tr:nth-child(even) td { background: var(--gray4); }
+  .roles-table tr:hover td { background: rgba(227,6,19,0.04); }
+  .role-name { font-weight: 700; color: var(--black); }
+  .role-features { color: var(--gray1); }
+  .onboarding-box {
+    background: var(--gray4); border-left: 4px solid var(--red); border-radius: 0 8px 8px 0;
+    padding: 24px 32px;
+  }
+  .onboarding-title { font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
+  .onboarding-sub { font-size: 14px; color: var(--gray1); margin-bottom: 12px; }
+  .onboarding-contacts { display: flex; gap: 32px; flex-wrap: wrap; }
+  .contact-item { font-size: 15px; color: var(--gray1); font-weight: 500; }
+
+  /* ===================== FAQ ===================== */
+  #faq { background: var(--gray4); padding: 96px 0; }
+  .faq-list { max-width: 800px; margin: 0 auto 48px; }
+  .faq-item { border-bottom: 1px solid var(--gray3); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+    padding: 20px 0; display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; font-weight: 600; color: var(--black);
+  }
+  .faq-icon { color: var(--red); font-size: 22px; font-weight: 700; transition: transform 0.3s; flex-shrink: 0; margin-left: 16px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { font-size: 15px; color: var(--gray1); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .faq-item.open .faq-a { max-height: 400px; padding-bottom: 20px; }
+  .faq-footer { text-align: center; }
+  .faq-footer p { font-size: 15px; color: var(--gray1); margin-bottom: 8px; }
+  .faq-footer a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .faq-footer a:hover { text-decoration: underline; }
+
+  /* ===================== BOTTOM CTA ===================== */
+  #bottom-cta { background: var(--red); padding: 96px 0; text-align: center; }
+  #bottom-cta .big-h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; color: var(--white); margin-bottom: 40px; }
+  .btn-white {
+    background: var(--white); color: var(--red); padding: 20px 48px;
+    border-radius: 6px; font-size: 18px; font-weight: 700; text-decoration: none;
+    display: inline-block; transition: background 0.2s, transform 0.2s; border: none; cursor: pointer;
+  }
+  .btn-white:hover { background: var(--gray4); transform: scale(1.02); }
+  .cta-micro { color: rgba(255,255,255,0.8); font-size: 14px; margin-top: 16px; margin-bottom: 40px; }
+  .cta-trust { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cta-trust-item { color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .cta-trust-item .ck { font-weight: 700; }
+  .cta-secondary { color: rgba(255,255,255,0.7); font-size: 14px; text-decoration: underline; }
+  .cta-secondary:hover { color: var(--white); }
+
+  /* ===================== FOOTER ===================== */
+  footer { background: var(--black); padding: 64px 0 32px; }
+  .footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand {}
+  .footer-logo { background: var(--red); color: var(--white); font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 4px; display: inline-block; margin-bottom: 12px; }
+  .footer-system-name { color: var(--gray3); font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .footer-tagline { color: var(--gray2); font-size: 13px; line-height: 1.6; }
+  .footer-col-title { color: var(--gray2); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: var(--gray3); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--red); }
+  .footer-contact { display: flex; flex-direction: column; gap: 10px; }
+  .footer-contact-item { color: var(--gray3); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .footer-divider { border: none; border-top: 1px solid var(--dark); margin-bottom: 24px; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-copy { color: var(--gray1); font-size: 12px; }
+  .footer-legal { display: flex; gap: 24px; }
+  .footer-legal a { color: var(--gray1); font-size: 12px; text-decoration: none; }
+  .footer-legal a:hover { color: var(--gray3); }
+
+  /* ===================== STICKY CTA ===================== */
+  #sticky-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+    background: var(--black); border-top: 2px solid var(--red);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: center; gap: 32px;
+    transform: translateY(100%); transition: transform 0.3s ease-out;
+  }
+  #sticky-bar.visible { transform: translateY(0); }
+  #sticky-bar .sticky-text { color: var(--white); font-size: 14px; font-weight: 500; }
+  #sticky-bar .sticky-hotline { color: var(--gray3); font-size: 13px; }
+
+  /* ===================== INTEGRATION ===================== */
+  #integration { background: var(--dark); padding: 48px 0; }
+  .integration-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .integration-label { color: var(--gray2); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .integration-items { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .integration-chip {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; padding: 8px 20px; color: var(--gray3); font-size: 13px; font-weight: 600;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-inner > * { animation: fadeSlideUp 0.6s ease-out forwards; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.15s; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 1024px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-item:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 768px) {
+    .nav-menu { display: none; }
+    .nav-right { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 48px 16px; text-align: center; }
+    .trust-badges { justify-content: center; }
+    .hero-ctas { justify-content: center; }
+    .hero-h1 { font-size: 32px; }
+    .hero-sub { font-size: 16px; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .alt-row { grid-template-columns: 1fr; gap: 32px; }
+    .alt-row.reverse { direction: ltr; }
+    .process-step { grid-template-columns: 64px 1fr; gap: 16px; }
+    .step-num { font-size: 48px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .proof-grid { grid-template-columns: repeat(2, 1fr); }
+    .proof-item::after { display: none; }
+    .tab-content.active { grid-template-columns: 1fr; }
+    .cta-trust { gap: 20px; }
+    .roles-table { font-size: 13px; }
+    #sticky-bar { gap: 16px; padding: 10px 16px; flex-wrap: wrap; }
+  }
+  @media (max-width: 375px) {
+    .hero-ctas { flex-direction: column; }
+    .btn-primary-lg, .btn-secondary-lg { text-align: center; }
+    .proof-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Thanh điều hướng chính">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand" aria-label="Viettel Networks - TLTS">
+      <div class="nav-logo">VIETTEL</div>
+      <span class="nav-divider">|</span>
+      <span class="nav-system">TLTS – Thanh Lý Tài Sản</span>
+    </a>
+    <ul class="nav-menu" role="list">
+      <li><a href="#tinh-nang">Tính năng</a></li>
+      <li><a href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a href="#quy-trinh">Quy trình</a></li>
+      <li><a href="#faq">Hỗ trợ</a></li>
+      <li><a href="#roles">Liên hệ</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-hotline">📞 1789 Nhánh 2</span>
+      <a href="#" class="btn-primary">Đăng nhập hệ thống</a>
+    </div>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu điều hướng">
+  <button class="mobile-close" id="closeMenu" aria-label="Đóng menu">✕</button>
+  <a href="#tinh-nang" onclick="closeMobile()">Tính năng</a>
+  <a href="#gioi-thieu" onclick="closeMobile()">Giới thiệu</a>
+  <a href="#quy-trinh" onclick="closeMobile()">Quy trình</a>
+  <a href="#faq" onclick="closeMobile()">Hỗ trợ</a>
+  <a href="#roles" onclick="closeMobile()">Liên hệ</a>
+  <a href="#" class="btn-primary" style="margin-top:16px; font-size:18px; padding:16px 32px;" onclick="closeMobile()">Đăng nhập hệ thống</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" aria-label="Giới thiệu hệ thống TLTS">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow-badge">HỆ THỐNG NỘI BỘ VIETTEL</div>
+      <h1 class="hero-h1">Hệ Thống Thanh Lý<br>Tài Sản Viettel <span class="accent">(TLTS)</span></h1>
+      <p class="hero-sub">Giải pháp NON-SAP quản lý toàn trình quy trình thanh lý tài sản – tích hợp SAP, minh bạch, chuẩn hóa từ đề xuất đến ký hợp đồng.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary-lg">Đăng nhập hệ thống</a>
+        <a href="#gioi-thieu" class="btn-secondary-lg">Xem hướng dẫn sử dụng</a>
+      </div>
+      <div class="trust-badges">
+        <span class="trust-badge"><span class="check">✓</span> Tích hợp SAP chuẩn</span>
+        <span class="trust-badge"><span class="check">✓</span> Bảo mật nội bộ</span>
+        <span class="trust-badge"><span class="check">✓</span> Hỗ trợ 24/7</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="browser-mockup" role="img" aria-label="Giao diện Dashboard hệ thống TLTS">
+        <div class="browser-bar">
+          <div class="browser-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+          <div class="browser-url">tlts.viettel.com.vn/dashboard</div>
+        </div>
+        <div class="browser-content">
+          <div class="mock-header">
+            <span class="mock-title">📊 Dashboard TLTS</span>
+            <span class="mock-badge">● Live</span>
+          </div>
+          <div class="mock-stats">
+            <div class="mock-stat"><div class="mock-stat-val" id="c1">0</div><div class="mock-stat-lbl">Đề xuất tháng này</div></div>
+            <div class="mock-stat"><div class="mock-stat-val" id="c2">0</div><div class="mock-stat-lbl">Đang xử lý</div></div>
+            <div class="mock-stat"><div class="mock-stat-val" id="c3">0</div><div class="mock-stat-lbl">Đã hoàn thành</div></div>
+          </div>
+          <div class="mock-list">
+            <div class="mock-item">
+              <div class="mock-item-left">
+                <div class="mock-item-name">ĐXTS-2024-0142 · Máy chủ IBM x3650</div>
+                <div class="mock-item-meta">Viettel Hà Nội · NV: Nguyễn Văn A</div>
+              </div>
+              <span class="status-pill status-green">Đã phê duyệt</span>
+            </div>
+            <div class="mock-item">
+              <div class="mock-item-left">
+                <div class="mock-item-name">ĐXTS-2024-0139 · Router Cisco 7200</div>
+                <div class="mock-item-meta">Viettel TP.HCM · NV: Trần Thị B</div>
+              </div>
+              <span class="status-pill status-yellow">Đang thẩm định</span>
+            </div>
+            <div class="mock-item">
+              <div class="mock-item-left">
+                <div class="mock-item-name">ĐXTS-2024-0138 · UPS APC 10KVA (×4)</div>
+                <div class="mock-item-meta">Viettel Đà Nẵng · NV: Phạm Văn C</div>
+              </div>
+              <span class="status-pill status-blue">Chờ ký hợp đồng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-arrow"><span onclick="document.getElementById('social-proof').scrollIntoView({behavior:'smooth'})" aria-label="Cuộn xuống">▼</span></div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="social-proof" aria-label="Số liệu hệ thống">
+  <div class="container">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-num" data-target="42" data-suffix="+">0+</div>
+        <div class="proof-label">Đơn vị triển khai</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num" data-target="1800" data-suffix="+">0+</div>
+        <div class="proof-label">Đề xuất đã xử lý</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num" data-target="320" data-suffix=" tỷ">0 tỷ</div>
+        <div class="proof-label">Giá trị tài sản thanh lý (VNĐ)</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num" data-target="99" data-suffix="%">0%</div>
+        <div class="proof-label">Đồng bộ SAP thành công</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="tinh-nang" aria-label="Lợi ích cốt lõi">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Tại Sao Chọn Hệ Thống TLTS?</h2>
+      <div class="section-accent"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">🔄</div>
+        <div class="card-title">Quản lý toàn trình quy trình</div>
+        <div class="card-desc">Từ đề xuất → thẩm định → phê duyệt → bán → hợp đồng, tất cả trên một nền tảng duy nhất. Không còn giấy tờ rời rạc, mất dữ liệu giữa các bước.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">🔗</div>
+        <div class="card-title">Tích hợp SAP hai chiều</div>
+        <div class="card-desc">Đồng bộ dữ liệu real-time với SAP và nhận phản hồi tự động, đảm bảo tính nhất quán trong toàn hệ thống quản trị tập đoàn.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">🔍</div>
+        <div class="card-title">Thẩm định kỹ thuật & tài chính số hóa</div>
+        <div class="card-desc">Nhân viên kỹ thuật và tài chính thực hiện thẩm định trực tiếp trên hệ thống, tải biên bản, lưu kết luận – nhanh chóng và có thể kiểm tra lại bất cứ lúc nào.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">✅</div>
+        <div class="card-title">Ra quyết định minh bạch</div>
+        <div class="card-desc">Công văn, quyết định chủ trương thanh lý được phát hành số hóa, có phân cấp phê duyệt rõ ràng theo từng cấp quản lý.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">📝</div>
+        <div class="card-title">Quản lý hợp đồng bán thanh lý</div>
+        <div class="card-desc">Ghi nhận định giá, tổng hợp bảng đề xuất giá bán và quản lý thông tin hợp đồng với bên mua tập trung, minh bạch.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="card-icon" aria-hidden="true">📊</div>
+        <div class="card-title">Báo cáo tổng hợp tức thì</div>
+        <div class="card-desc">Theo dõi tiến độ, tổng hợp số liệu và xuất báo cáo phục vụ điều hành và kiểm toán nội bộ chỉ với vài cú click.</div>
+      </div>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="compare-grid">
+      <div class="compare-col before">
+        <div class="compare-title">❌ Trước khi dùng TLTS</div>
+        <div class="compare-item"><span class="icon-x">✗</span> Quy trình thủ công, giấy tờ phân tán</div>
+        <div class="compare-item"><span class="icon-x">✗</span> Khó kiểm soát tiến độ, dễ sai sót</div>
+        <div class="compare-item"><span class="icon-x">✗</span> Không tích hợp SAP, nhập liệu thủ công</div>
+        <div class="compare-item"><span class="icon-x">✗</span> Mất 2–3 tuần xử lý một hồ sơ</div>
+        <div class="compare-item"><span class="icon-x">✗</span> Khó xuất báo cáo, tốn thời gian tổng hợp</div>
+      </div>
+      <div class="compare-col after">
+        <div class="compare-title" style="color:var(--white)">✅ Sau khi dùng TLTS</div>
+        <div class="compare-item"><span class="icon-check">✓</span> Toàn bộ nghiệp vụ số hóa, tập trung</div>
+        <div class="compare-item"><span class="icon-check">✓</span> Theo dõi tiến độ real-time, minh bạch</div>
+        <div class="compare-item"><span class="icon-check">✓</span> Tích hợp SAP tự động hai chiều</div>
+        <div class="compare-item"><span class="icon-check">✓</span> Rút ngắn còn 3–5 ngày làm việc</div>
+        <div class="compare-item"><span class="icon-check">✓</span> Báo cáo tổng hợp tức thì, xuất ngay</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section id="gioi-thieu" aria-label="Khám phá hệ thống TLTS">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Khám Phá Hệ Thống TLTS</h2>
+      <div class="section-accent"></div>
+    </div>
+
+    <div class="alt-row">
+      <div class="alt-text">
+        <span class="alt-label">Bước 1</span>
+        <h3 class="alt-h3">Đề Xuất Thanh Lý</h3>
+        <p class="alt-desc">Khởi tạo đề xuất, nhập thông tin tài sản/vật tư, gửi sang SAP để đồng bộ dữ liệu tự động. Giao diện đơn giản, dễ dùng cho mọi đơn vị.</p>
+        <ul class="feature-list">
+          <li><span class="fcheck">✓</span> Tạo đề xuất theo mẫu chuẩn tập đoàn</li>
+          <li><span class="fcheck">✓</span> Đồng bộ SAP tức thì sau khi gửi</li>
+          <li><span class="fcheck">✓</span> Theo dõi trạng thái đề xuất real-time</li>
+        </ul>
+      </div>
+      <div class="alt-image">
+        <div class="browser-mockup" role="img" aria-label="Màn hình Đề xuất thanh lý">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+            <div class="browser-url">tlts.viettel.com.vn/de-xuat</div>
+          </div>
+          <div class="browser-content" style="min-height:220px; gap:10px;">
+            <div style="color:var(--white);font-weight:700;font-size:14px;margin-bottom:4px;">📋 Danh sách Đề xuất Thanh lý</div>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <div style="background:rgba(227,6,19,0.15);color:var(--red);padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;">Tất cả (24)</div>
+              <div style="background:rgba(255,255,255,0.06);color:var(--gray3);padding:4px 12px;border-radius:20px;font-size:11px;">Chờ duyệt (8)</div>
+              <div style="background:rgba(255,255,255,0.06);color:var(--gray3);padding:4px 12px;border-radius:20px;font-size:11px;">Đang xử lý (7)</div>
+            </div>
+            <div class="mock-item"><div class="mock-item-left"><div class="mock-item-name">ĐXTS-2024-0142</div><div class="mock-item-meta">Máy chủ IBM x3650 M5 · Viettel HN</div></div><span class="status-pill status-green">Đã phê duyệt</span></div>
+            <div class="mock-item"><div class="mock-item-left"><div class="mock-item-name">ĐXTS-2024-0143</div><div class="mock-item-meta">Switch Cisco Catalyst 3750 · Viettel HCM</div></div><span class="status-pill status-yellow">Chờ thẩm định KT</span></div>
+            <div class="mock-item"><div class="mock-item-left"><div class="mock-item-name">ĐXTS-2024-0144</div><div class="mock-item-meta">UPS APC Smart 10KVA · Viettel ĐN</div></div><span class="status-pill status-blue">Mới tạo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alt-row reverse">
+      <div class="alt-text">
+        <span class="alt-label">Bước 2 & 3</span>
+        <h3 class="alt-h3">Thẩm Định & Phê Duyệt</h3>
+        <p class="alt-desc">Thẩm định kỹ thuật, thẩm định tài chính, hội đồng thanh lý ra biên bản và công văn chủ trương. Tất cả lưu trữ số, tra cứu dễ dàng.</p>
+        <ul class="feature-list">
+          <li><span class="fcheck">✓</span> Biên bản thẩm định số hóa, có chữ ký</li>
+          <li><span class="fcheck">✓</span> Phân cấp phê duyệt theo đúng quy định</li>
+          <li><span class="fcheck">✓</span> Công văn/quyết định phát hành tự động</li>
+        </ul>
+      </div>
+      <div class="alt-image">
+        <div class="browser-mockup" role="img" aria-label="Màn hình Thẩm định kỹ thuật">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+            <div class="browser-url">tlts.viettel.com.vn/tham-dinh</div>
+          </div>
+          <div class="browser-content" style="min-height:220px; gap:10px;">
+            <div style="color:var(--white);font-weight:700;font-size:14px;margin-bottom:4px;">🔍 Thẩm định Kỹ thuật · ĐXTS-2024-0142</div>
+            <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:14px;border:1px solid rgba(255,255,255,0.06);">
+              <div style="color:var(--gray2);font-size:11px;margin-bottom:6px;">HIỆN TRẠNG TÀI SẢN</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div style="background:rgba(40,202,65,0.08);border-radius:6px;padding:8px;"><div style="color:#28CA41;font-size:11px;">Tình trạng</div><div style="color:var(--gray3);font-size:13px;font-weight:600;">Hư hỏng nặng</div></div>
+                <div style="background:rgba(255,189,46,0.08);border-radius:6px;padding:8px;"><div style="color:#FFBD2E;font-size:11px;">Giá trị còn lại</div><div style="color:var(--gray3);font-size:13px;font-weight:600;">12,5 triệu đồng</div></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <div style="background:var(--red);color:var(--white);padding:8px 16px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">✓ Xác nhận thẩm định</div>
+              <div style="background:rgba(255,255,255,0.06);color:var(--gray3);padding:8px 16px;border-radius:6px;font-size:12px;cursor:pointer;">Tải biên bản PDF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alt-row">
+      <div class="alt-text">
+        <span class="alt-label">Bước 4 & 5</span>
+        <h3 class="alt-h3">Bán & Hoàn Tất</h3>
+        <p class="alt-desc">Định giá, tổng hợp bảng đề xuất giá bán, ký hợp đồng với bên mua, xuất báo cáo đầy đủ. Kết thúc quy trình hoàn toàn trên hệ thống.</p>
+        <ul class="feature-list">
+          <li><span class="fcheck">✓</span> Hợp đồng thanh lý quản lý tập trung</li>
+          <li><span class="fcheck">✓</span> Xuất báo cáo tổng hợp dạng Excel/PDF</li>
+          <li><span class="fcheck">✓</span> Lưu trữ hồ sơ vĩnh viễn, tra cứu bất kỳ lúc nào</li>
+        </ul>
+      </div>
+      <div class="alt-image">
+        <div class="browser-mockup" role="img" aria-label="Màn hình Hợp đồng thanh lý">
+          <div class="browser-bar">
+            <div class="browser-dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+            <div class="browser-url">tlts.viettel.com.vn/hop-dong</div>
+          </div>
+          <div class="browser-content" style="min-height:220px; gap:10px;">
+            <div style="color:var(--white);font-weight:700;font-size:14px;margin-bottom:4px;">📄 Hợp đồng Thanh lý · HĐ-TL-2024-0089</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:rgba(255,255,255,0.04);border-radius:6px;padding:10px;border:1px solid rgba(255,255,255,0.06);"><div style="color:var(--gray2);font-size:11px;">Bên bán</div><div style="color:var(--gray3);font-size:13px;font-weight:600;">Viettel Hà Nội</div></div>
+              <div style="background:rgba(255,255,255,0.04);border-radius:6px;padding:10px;border:1px solid rgba(255,255,255,0.06);"><div style="color:var(--gray2);font-size:11px;">Giá trị HĐ</div><div style="color:var(--red);font-size:13px;font-weight:700;">45.000.000 đ</div></div>
+              <div style="background:rgba(255,255,255,0.04);border-radius:6px;padding:10px;border:1px solid rgba(255,255,255,0.06);"><div style="color:var(--gray2);font-size:11px;">Ngày ký</div><div style="color:var(--gray3);font-size:13px;">15/11/2024</div></div>
+              <div style="background:rgba(40,202,65,0.08);border-radius:6px;padding:10px;border:1px solid rgba(40,202,65,0.15);"><div style="color:#28CA41;font-size:11px;">Trạng thái</div><div style="color:#28CA41;font-size:13px;font-weight:700;">Đã hoàn tất ✓</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-section">
+      <h3 style="font-size:22px;font-weight:700;color:var(--black);margin-bottom:24px;">Danh sách chức năng đầy đủ</h3>
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active" onclick="switchTab(0)" role="tab" aria-selected="true">Danh Mục</button>
+        <button class="tab-btn" onclick="switchTab(1)" role="tab" aria-selected="false">Quy Trình</button>
+        <button class="tab-btn" onclick="switchTab(2)" role="tab" aria-selected="false">Bán Thanh Lý</button>
+        <button class="tab-btn" onclick="switchTab(3)" role="tab" aria-selected="false">Báo Cáo</button>
+      </div>
+      <div class="tab-content active" role="tabpanel">
+        <div class="tab-item"><span class="fcheck">✓</span> Kho chờ thanh lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Phân cấp thanh lý theo quy định</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Quản lý hội đồng thanh lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Danh mục tài sản, vật tư</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Phân loại theo đơn vị, loại tài sản</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Lịch sử tác động theo tài sản</div>
+      </div>
+      <div class="tab-content" role="tabpanel">
+        <div class="tab-item"><span class="fcheck">✓</span> Tạo & quản lý đề xuất thanh lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Thẩm định kỹ thuật số hóa</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Thẩm định tài chính tập trung</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Biên bản hội đồng thanh lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Công văn/quyết định chủ trương</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Phê duyệt phân cấp theo thẩm quyền</div>
+      </div>
+      <div class="tab-content" role="tabpanel">
+        <div class="tab-item"><span class="fcheck">✓</span> Ghi nhận kết quả định giá</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Tổng hợp bảng đề xuất giá bán</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Quản lý hợp đồng bán thanh lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Thông tin bên mua tập trung</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Lịch sử giao dịch bán tài sản</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Trạng thái thu hồi tiền mặt</div>
+      </div>
+      <div class="tab-content" role="tabpanel">
+        <div class="tab-item"><span class="fcheck">✓</span> Theo dõi tiến độ xử lý</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Tổng hợp số liệu đa chiều</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Xuất báo cáo Excel/PDF</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Báo cáo phục vụ kiểm toán nội bộ</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Dashboard tổng quan cho lãnh đạo</div>
+        <div class="tab-item"><span class="fcheck">✓</span> Lọc báo cáo theo đơn vị, thời gian</div>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-placeholder" role="button" aria-label="Xem video hướng dẫn sử dụng TLTS" tabindex="0">
+      <div class="play-btn" aria-hidden="true"></div>
+      <div class="video-caption">Video hướng dẫn sử dụng hệ thống TLTS đang được cập nhật</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="quy-trinh" aria-label="Quy trình hoạt động">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" style="color:var(--white)">Quy Trình Hoạt Động</h2>
+      <div class="section-accent"></div>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num" aria-hidden="true">01<div class="step-num-overlay">01</div></div>
+        <div class="step-content">
+          <div class="step-icon" aria-hidden="true">📋</div>
+          <div class="step-title">Tạo Đề Xuất Thanh Lý</div>
+          <div class="step-desc">Nhân viên quản lý tài sản tại các đơn vị khởi tạo đề xuất, nhập thông tin tài sản/vật tư cần thanh lý. Hệ thống đồng bộ ngay với SAP và nhận phản hồi tự động.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num" aria-hidden="true">02<div class="step-num-overlay">02</div></div>
+        <div class="step-content">
+          <div class="step-icon" aria-hidden="true">🔍</div>
+          <div class="step-title">Thẩm Định Kỹ Thuật & Tài Chính</div>
+          <div class="step-desc">Nhân viên thẩm định kỹ thuật đánh giá hiện trạng tài sản; nhân viên tài chính xác định giá trị và chi phí liên quan. Biên bản được tạo và lưu trực tiếp trên hệ thống.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num" aria-hidden="true">03<div class="step-num-overlay">03</div></div>
+        <div class="step-content">
+          <div class="step-icon" aria-hidden="true">✅</div>
+          <div class="step-title">Phê Duyệt & Ra Công Văn</div>
+          <div class="step-desc">Hội đồng thanh lý họp, lập biên bản. Lãnh đạo có thẩm quyền phê duyệt và phát hành công văn/quyết định chủ trương theo đúng phân cấp.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num" aria-hidden="true">04<div class="step-num-overlay">04</div></div>
+        <div class="step-content">
+          <div class="step-icon" aria-hidden="true">🤝</div>
+          <div class="step-title">Bán Thanh Lý & Ký Hợp Đồng</div>
+          <div class="step-desc">Hệ thống ghi nhận kết quả định giá, tổng hợp bảng đề xuất giá bán. Sau khi chốt, hợp đồng với bên mua được tạo và quản lý tập trung.</div>
+        </div>
+      </div>
+      <div class="process-step" style="border-bottom:none;">
+        <div class="step-num" aria-hidden="true">05<div class="step-num-overlay">05</div></div>
+        <div class="step-content">
+          <div class="step-icon" aria-hidden="true">📊</div>
+          <div class="step-title">Báo Cáo & Lưu Trữ</div>
+          <div class="step-desc">Toàn bộ dữ liệu được lưu trữ, báo cáo tổng hợp có thể xuất bất cứ lúc nào phục vụ quản trị và kiểm toán nội bộ.</div>
+        </div>
+      </div>
+    </div>
+    <div class="process-cta">
+      <a href="#" class="btn-primary-xl">Bắt đầu ngay – Đăng nhập hệ thống</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATION -->
+<section id="integration" aria-label="Tích hợp hệ thống">
+  <div class="integration-inner">
+    <span class="integration-label">Tích hợp với:</span>
+    <div class="integration-items">
+      <div class="integration-chip">SAP ERP</div>
+      <div class="integration-chip">Hệ thống Quản lý Tài sản Viettel</div>
+      <div class="integration-chip">Hệ thống Phê duyệt Nội bộ</div>
+      <div class="integration-chip">Cổng Văn bản Điện tử</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles" aria-label="Phân quyền vai trò">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Phân Quyền Theo Vai Trò Người Dùng</h2>
+      <div class="section-accent"></div>
+      <p style="color:var(--gray1);font-size:15px;margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto;">Hệ thống phân cấp chức năng rõ ràng, đảm bảo mỗi vai trò thực hiện đúng nghiệp vụ được giao.</p>
+    </div>
+    <table class="roles-table" role="table" aria-label="Bảng phân quyền theo vai trò">
+      <thead>
+        <tr><th style="width:35%">Vai trò</th><th>Chức năng được phép</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="role-name">🛠️ Quản trị hệ thống</span></td><td class="role-features">Cấu hình danh mục · Phân cấp thanh lý · Quản lý hội đồng thanh lý</td></tr>
+        <tr><td><span class="role-name">📦 NV Quản lý tài sản</span></td><td class="role-features">Tạo/sửa/xóa đề xuất thanh lý · Theo dõi trạng thái xử lý</td></tr>
+        <tr><td><span class="role-name">🔧 NV Thẩm định kỹ thuật</span></td><td class="role-features">Thực hiện thẩm định kỹ thuật · Tải biên bản thẩm định kỹ thuật</td></tr>
+        <tr><td><span class="role-name">💰 NV Tài chính</span></td><td class="role-features">Thẩm định tài chính · Ghi nhận định giá · Tổng hợp giá bán</td></tr>
+        <tr><td><span class="role-name">👔 Lãnh đạo phê duyệt</span></td><td class="role-features">Ra quyết định/công văn chủ trương theo phân cấp</td></tr>
+      </tbody>
+    </table>
+    <div class="onboarding-box" role="complementary" aria-label="Thông tin onboarding">
+      <div class="onboarding-title">Đơn vị chưa được cấp quyền truy cập?</div>
+      <div class="onboarding-sub">Liên hệ hỗ trợ để được onboarding:</div>
+      <div class="onboarding-contacts">
+        <span class="contact-item">📞 1789 Nhánh 2</span>
+        <span class="contact-item">📧 hotro_cntt@viettel.com.vn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-label="Câu hỏi thường gặp">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Câu Hỏi Thường Gặp</h2>
+      <div class="section-accent"></div>
+    </div>
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Hệ thống TLTS là gì và dùng để làm gì?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">TLTS là hệ thống NON-SAP của Viettel, hỗ trợ toàn bộ quy trình thanh lý tài sản và vật tư từ đề xuất, thẩm định, phê duyệt đến bán và ký hợp đồng, đồng thời tích hợp với SAP chuẩn tập đoàn.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Ai được phép sử dụng hệ thống TLTS?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Hệ thống dành cho: Quản trị hệ thống, Nhân viên quản lý tài sản các đơn vị, Nhân viên thẩm định kỹ thuật, Nhân viên tài chính, và Lãnh đạo có thẩm quyền phê duyệt.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Hệ thống có kết nối với SAP không?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Có. Hệ thống TLTS đồng bộ dữ liệu hai chiều với SAP – gửi thông tin lên SAP và nhận phản hồi tự động, đảm bảo tính nhất quán trong toàn hệ thống quản trị tập đoàn.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Làm thế nào để đăng nhập hệ thống?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Truy cập theo đường dẫn nội bộ được cấp và đăng nhập bằng tài khoản nội bộ Viettel của bạn. Nếu chưa có quyền truy cập, liên hệ quản trị hệ thống hoặc gọi 1789 Nhánh 2.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Tôi cần hỗ trợ kỹ thuật thì liên hệ ai?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Gọi hotline hỗ trợ <strong>1789 Nhánh 2</strong> hoặc gửi email tới <strong>hotro_cntt@viettel.com.vn</strong>.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Có thể tải biên bản và tài liệu liên quan trực tiếp từ hệ thống không?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Có. Hệ thống hỗ trợ tải biên bản thẩm định kỹ thuật, biên bản hội đồng thanh lý và các tài liệu liên quan ngay trên giao diện.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Tôi có thể xem lại lịch sử xử lý của một đề xuất thanh lý không?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Có. Toàn bộ trạng thái xử lý, biên bản và quyết định liên quan đến mỗi đề xuất đều được lưu trữ và có thể tra cứu bất cứ lúc nào trên hệ thống.</div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Hệ thống có hỗ trợ trên thiết bị di động không?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">Thông tin về khả năng truy cập trên mobile/tablet đang được xác nhận từ đội phát triển. Vui lòng liên hệ 1789 Nhánh 2 để được cập nhật.</div>
+      </div>
+    </div>
+    <div class="faq-footer">
+      <p>Vẫn còn thắc mắc? Gọi ngay <a href="tel:1789">1789 Nhánh 2</a> hoặc gửi email <a href="mailto:hotro_cntt@viettel.com.vn">hotro_cntt@viettel.com.vn</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section id="bottom-cta" aria-label="Kêu gọi hành động">
+  <div class="container">
+    <h2 class="big-h2">Sẵn Sàng Tối Ưu Quy Trình<br>Thanh Lý Tài Sản?</h2>
+    <a href="#" class="btn-white">Đăng nhập hệ thống ngay</a>
+    <p class="cta-micro">Hỗ trợ kỹ thuật 24/7 – Hotline: 1789 Nhánh 2</p>
+    <div class="cta-trust">
+      <span class="cta-trust-item"><span class="ck">✓</span> Tích hợp SAP chuẩn tập đoàn</span>
+      <span class="cta-trust-item"><span class="ck">✓</span> Hỗ trợ kỹ thuật trực tiếp</span>
+      <span class="cta-trust-item"><span class="ck">✓</span> Bảo mật dữ liệu nội bộ</span>
+    </div>
+    <a href="mailto:hotro_cntt@viettel.com.vn" class="cta-secondary">Cần hỗ trợ kỹ thuật? Liên hệ ngay</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">VIETTEL NETWORKS</div>
+        <div class="footer-system-name">TLTS – Hệ Thống Thanh Lý Tài Sản</div>
+        <div class="footer-tagline">Nền tảng NON-SAP quản lý thanh lý tài sản nội bộ Viettel</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Điều hướng</div>
+        <ul class="footer-links">
+          <li><a href="#tinh-nang">Tính năng</a></li>
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#quy-trinh">Quy trình</a></li>
+          <li><a href="#faq">Hỗ trợ</a></li>
+          <li><a href="#roles">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Hỗ trợ kỹ thuật</div>
+        <div class="footer-contact">
+          <span class="footer-contact-item">📞 Hotline: 1789 Nhánh 2</span>
+          <span class="footer-contact-item">📧 hotro_cntt@viettel.com.vn</span>
+          <span class="footer-contact-item" style="color:var(--gray2);font-size:13px;">Hỗ trợ 24/7 – Tất cả ngày trong tuần</span>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-divider">
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Tập đoàn Công nghiệp – Viễn thông Quân đội Viettel. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Chính sách Bảo mật</a>
+        <a href="#">Điều khoản Sử dụng</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div id="sticky-bar" aria-label="Thanh truy cập nhanh">
+  <a href="#" class="btn-primary">Đăng nhập TLTS</a>
+  <span class="sticky-hotline">📞 1789 Nhánh 2</span>
+</div>
+
+<script>
+// HAMBURGER MENU
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const closeMenu = document.getElementById('closeMenu');
+function closeMobile() { mobileMenu.classList.remove('open'); hamburgerBtn.setAttribute('aria-expanded','false'); }
+hamburgerBtn.addEventListener('click', () => { mobileMenu.classList.add('open'); hamburgerBtn.setAttribute('aria-expanded','true'); });
+closeMenu.addEventListener('click', closeMobile);
+
+// STICKY BAR
+const hero = document.getElementById('hero');
+const stickyBar = document.getElementById('sticky-bar');
+const observer1 = new IntersectionObserver((entries) => {
+  entries.forEach(e => { stickyBar.classList.toggle('visible', !e.isIntersecting); });
+}, { threshold: 0.1 });
+observer1.observe(hero);
+
+// SCROLL ANIMATIONS
+const animObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => { e.target.classList.add('visible'); }, e.target.dataset.delay || 0);
+      animObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.benefit-card').forEach((el, i) => {
+  el.dataset.delay = i * 100;
+  animObserver.observe(el);
+});
+document.querySelectorAll('.process-step').forEach((el, i) => {
+  el.dataset.delay = i * 120;
+  animObserver.observe(el);
+});
+
+// COUNT-UP ANIMATION
+function countUp(el, target, suffix, duration = 1800) {
+  let start = 0;
+  const step = target / (duration / 16);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start) + suffix;
+    if (start >= target) clearInterval(timer);
+  }, 16);
+}
+
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('[data-target]').forEach(el => {
+        countUp(el, +el.dataset.target, el.dataset.suffix);
+      });
+      // Dashboard counters
+      countUp(document.getElementById('c1'), 24, '');
+      countUp(document.getElementById('c2'), 7, '');
+      countUp(document.getElementById('c3'), 134, '');
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const proofSection = document.getElementById('social-proof');
+if (proofSection) counterObs.observe(proofSection);
+
+// TABS
+function switchTab(idx) {
+  const btns = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+  btns.forEach((b, i) => { b.classList.toggle('active', i === idx); b.setAttribute('aria-selected', i === idx); });
+  contents.forEach((c, i) => c.classList.toggle('active', i === idx));
+}
+
+// FAQ ACCORDION
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+  if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+}
+
+// SMOOTH SCROLL + NAVBAR OFFSET
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
